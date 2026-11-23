@@ -4,6 +4,7 @@ from django.utils import timezone
 from django.core.exceptions import ValidationError
 # Create your models here.
 class Appointment(models.Model):
+
     reason = models.TextField()
     
     prescription = models.FileField(
@@ -51,7 +52,15 @@ class Appointment(models.Model):
         ]
         ordering = ['appointment_date']
 
-    
-   
+    def clean(self):
+        modified_date=self._state.adding or (
+            Appointment.objects.filter(pk=self.pk,appointment_date=self.appointment_date).exists()
+        )
+        if modified_date and self.appointment_date < timezone.now():
+            raise ValidationError("La date du rendez-vous doit être dans le futur.")
+    def __str__(self):
+        return f"Rendez-vous du {self.appointment_date} avec le Dr. {self.doctor.username} pour le patient {self.patient.username}"
+        
+
 
     

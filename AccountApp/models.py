@@ -18,16 +18,30 @@ class Doctor(User):
         related_name='doctors')
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
+    class Meta:
+            verbose_name_plural = "Doctors"
+            verbose_name = "Doctor"
+    def __str__(self):
+        return f"{self.username} - License: {self.license_number}"
 class Patient(User):
     national_id = models.CharField(primary_key=True,max_length=9)
     phone=models.CharField(max_length=8,validators=[number_validator])
     birth_date=models.DateField(validators=[validate_past_date])
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
+    class Meta:
+            verbose_name_plural = "Patients"
+            verbose_name = "Patient"
+    def __str__(self):
+        return f"{self.username} - National ID: {self.national_id}"
 class Specialty(models.Model):
     name = models.CharField(max_length=100)
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
-    
+    class Meta:
+        verbose_name_plural = "Specialities"
+        verbose_name = "Speciality"
+    def __str__(self):
+        return self.name
     
     
