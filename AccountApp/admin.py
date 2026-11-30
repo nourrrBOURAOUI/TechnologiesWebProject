@@ -2,7 +2,7 @@ from django.contrib import admin
 
 from AccountApp.models import *
 import AppointmentApp
-
+from django.contrib.auth.admin import UserAdmin
 # Register your models here.
 #admin.site.register(User)
 #admin.site.register(Doctor)
@@ -14,6 +14,11 @@ class AppointmentStacked(admin.TabularInline):
     
 @admin.register(Doctor)
 class DoctorAdminPerso(admin.ModelAdmin):
+    def save_model(self, request, obj, form, change):
+        if not change:
+            obj.set_password(obj.password)
+            
+        return super().save_model(request, obj, form, change)
     list_display = ('id', 'username', 'first_name', 'last_name', 'license_number', 'phone')
     inlines = [AppointmentStacked]
     search_fields = ('username', 'first_name', 'last_name', 'license_number')
@@ -22,7 +27,7 @@ class DoctorAdminPerso(admin.ModelAdmin):
     readonly_fields=("created_at","updated_at")
     fieldsets = (
         ("Personal Info",{
-            "fields":('username','first_name','last_name','email')
+            "fields":('username','first_name','last_name','email','password')
         }),
         ("Professional Info",{
             "fields":("license_number","phone","specialties")
@@ -57,3 +62,8 @@ class SpecialtyAdminPerso(admin.ModelAdmin):
     search_fields = ('name',)
     list_editable=('name',)
     
+@admin.register(User)
+class UserAdminPerso(UserAdmin):
+    add_fieldsets=UserAdmin.add_fieldsets + (
+        ('Information',{'fields':('email','first_name','last_name')}),
+    )
