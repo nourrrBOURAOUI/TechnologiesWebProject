@@ -1,5 +1,11 @@
 
-<h1>Liste des patients      </h1>
+<h1>Liste des patients    {%if user.is_authenticated %}
+     welcome {{ user.username }} marhbe
+        <form action="{% url 'logout' %}" method="post">
+            {% csrf_token %}
+            <button type="submit">Se déconnecter</button>
+        </form> 
+    {% endif %} </h1>
 
 <table border="1">
     <thead>
