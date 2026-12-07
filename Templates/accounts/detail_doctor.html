@@ -1,11 +1,50 @@
-<h1>Doctor Details {{doctor.id}}</h1>
-<p>Username: {{ doctor.username }}</p>
-<p>Email: {{ doctor.email }}</p>
-<h2>Appointments:</h2>
-<ol>
-{% for app in liste %}
-    <li>{{ app.appointment_date }} - {{ app.patient.username }}-{{ app.patient.email }}- {{ app.description }}- {{ app.duration }} -{{ app.status }}-{{app.reason}}       </li>
-{% empty %}
-    <li>aucun rendez-vous trouvé </li>
-{% endfor %}
-</ol>
+
+<h1>Détails du docteur</h1>
+
+<table border="1" style="border-collapse: collapse;">
+    <tr>
+        <th>Nom d'utilisateur</th>
+        <td>{{ doctor.username }}</td>
+    </tr>
+    <tr>
+        <th>Numéro de licence</th>
+        <td>{{ doctor.license_number }}</td>
+    </tr>
+    <tr>
+        <th>Téléphone</th>
+        <td>{{ doctor.phone }}</td>
+    </tr>
+    <tr>
+        <th>Spécialités</th>
+        <td>
+            {% for s in doctor.specialities.all %}
+                {{ s.name }}
+                {% if not forloop.last %}, {% endif %}
+            {% empty %}
+                Aucune spécialité
+            {% endfor %}
+        </td>
+    </tr>
+</table>
+
+<h2>Liste des rendez-vous</h2>
+
+<table border="1">
+    <thead>
+        <tr>
+            <th>Motif du rendez-vous</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        {% for a in liste %}
+        <tr>
+            <td>{{ a.reason }}</td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td>Liste vide</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>

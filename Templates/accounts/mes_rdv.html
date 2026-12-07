@@ -1,0 +1,46 @@
+<h1>Mes rendez-vous</h1>
+<p>Patient: {{ patient.username }}</p>
+<p>Numéro de CIN: {{ patient.national_id }}
+</p>
+<p>Téléphone: {{ patient.phone }}</p>
+
+<table border="1">
+    <thead>
+        <tr>
+            <th>#</th>
+            <th>Docteur</th>
+            <th>Motif du rendez-vous</th>
+            <th>Date du rendez-vous</th>
+            <th>Statut</th>
+            <th>Duration</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        {% for rdv in rendezvous %}
+        <tr>
+            <td>{{ forloop.counter }}</td>
+            <td>{{ rdv.doctor.username }}</td>
+            <td>{{ rdv.reason }}</td>
+            <td>{{ rdv.appointment_date }}</td>
+            <td>{{ rdv.status }}</td>
+            <td>{{ rdv.duration_minutes }}</td> 
+            <td>
+                {% if rdv.status == "pending" %}
+                    <a href="{% url 'updateAppointment' rdv.pk %}">Modifier</a>
+                {% endif %}
+                 {% if rdv.status == "pending" %}
+                    <a href="{% url 'deleteAppointment' rdv.pk %}">Supprimer</a>
+                {% endif %}
+            </td>
+            
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="4">Aucun rendez-vous trouvé.</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+<button style="margin: 4px 2px; background-color: #00ff77; color: white; border: none; padding: 10px 20px; text-align: center; text-decoration: none; display: inline-block; font-size: 16px; cursor: pointer;" onclick="window.history.back()">Retour</button>
