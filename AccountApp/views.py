@@ -7,6 +7,7 @@ from django.shortcuts import get_object_or_404, render
 
 from AppointmentApp.models import Appointment
 from AppointmentApp.forms import AppointmentForm
+from AccountApp.forms import InscriptionPatientForm
 
 # Create your views here.
 def home(request, name):
@@ -63,4 +64,9 @@ class DeleteAppointmentView(DeleteView):
     template_name = 'accounts/confirm_delete.html'
     def get_success_url(self):
         return reverse_lazy('mesRdvs', args=[self.object.patient.id])
+class PatientCreationView(CreateView):
+    model=Patient
+    template_name='accounts/patientForm.html'
+    form_class= InscriptionPatientForm
+    success_url=reverse_lazy('login')
     
